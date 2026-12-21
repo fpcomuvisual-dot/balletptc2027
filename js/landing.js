@@ -6,90 +6,45 @@
   const cfg = window.BALLET_CONFIG;
   const esc = window.BalletForms.escapeHtml;
 
-  const BALLET_SVG =
-    "<svg viewBox='0 0 80 80' fill='none' xmlns='http://www.w3.org/2000/svg' aria-hidden='true'>" +
-      "<circle cx='40' cy='40' r='36' stroke='currentColor' stroke-opacity='0.38' stroke-width='1.2'/>" +
-      "<path d='M39 17c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6 2.7-6 6-6Z' stroke='currentColor' stroke-width='1.7'/>" +
-      "<path d='M22 33c7-2 12-1 17 2 5-3 11-5 19-4' stroke='currentColor' stroke-width='1.7' stroke-linecap='round'/>" +
-      "<path d='M39 35v10l-14 8h28l-14-8' stroke='currentColor' stroke-width='1.7' stroke-linejoin='round'/>" +
-      "<path d='M33 53l-3 13M45 53l6 11' stroke='currentColor' stroke-width='1.7' stroke-linecap='round'/>" +
-    "</svg>";
-
-  function makeFallbackHTML(titulo, legenda, filename, variantClass) {
-    return (
-      "<div class='photo-fallback " + (variantClass || "") + "'>" +
-        BALLET_SVG +
-        "<div class='fb-title'>" + esc(titulo) + "</div>" +
-        "<div class='fb-sub'>" + esc(legenda) + "</div>" +
-        "<div class='fb-file'>Salvar em: " + esc(filename) + "</div>" +
-      "</div>"
-    );
-  }
-
-  function initHeroPhoto() {
-    const frame = document.getElementById("hero-photo-frame");
-    if (!frame || !cfg.fotoHero) return;
-
-    const img = new Image();
-    img.alt = cfg.fotoHero.titulo;
-    img.loading = "eager";
-
-    frame.innerHTML = makeFallbackHTML(
-      cfg.fotoHero.titulo,
-      cfg.fotoHero.legenda,
-      cfg.fotoHero.arquivo,
-      ""
-    );
-
-    img.addEventListener("load", function () {
-      frame.innerHTML = "";
-      frame.appendChild(img);
-    });
-    img.src = cfg.fotoHero.arquivo;
-  }
-
   function initGallery() {
     const grid = document.getElementById("gallery-grid");
-    if (!grid || !cfg.galeria) return;
+    if (!grid) return;
 
-    const loadedImages = [];
+    let items = Array.from(grid.querySelectorAll(".gallery-item"));
 
-    cfg.galeria.forEach(function (item, idx) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "gallery-item" + (item.panoramica ? " wide" : item.destaque ? " tall" : "");
-      btn.setAttribute("aria-label", "Abrir foto: " + item.titulo);
-
-      const variant = "variant-" + ((idx % 4) + 1);
-      btn.innerHTML =
-        makeFallbackHTML(item.titulo, item.legenda, item.arquivo, variant) +
-        "<div class='gallery-caption'>" + esc(item.titulo) + "</div>";
-
-      const img = new Image();
-      img.alt = item.titulo + " — " + item.legenda;
-      img.loading = "eager";
-      img.decoding = "async";
-
-      img.addEventListener("load", function () {
-        btn.innerHTML = "";
-        btn.appendChild(img);
-        const cap = document.createElement("div");
-        cap.className = "gallery-caption";
-        cap.innerHTML = "<strong>" + esc(item.titulo) + "</strong><br>" + esc(item.legenda);
-        btn.appendChild(cap);
-        loadedImages.push({ src: item.arquivo, caption: item.titulo + " — " + item.legenda });
-        btn.dataset.lightboxReady = "1";
+    // Caso o HTML não tenha fotos diretas, monta diretamente a partir de config.js (sem placeholder).
+    if (items.length === 0 && cfg.galeria && cfg.galeria.length) {
+      cfg.galeria.forEach(function (item) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "gallery-item" + (item.panoramica ? " wide" : item.destaque ? " tall" : "");
+        btn.dataset.src = item.arquivo;
+        btn.dataset.caption = item.titulo + " — " + item.legenda;
+        btn.setAttribute("aria-label", "Abrir foto: " + item.titulo);
+        btn.innerHTML =
+          "<img src='" + esc(item.arquivo) + "' alt='" + esc(item.titulo + " — " + item.legenda) + "' loading='eager'>" +
+          "<div class='gallery-caption'><strong>" + esc(item.titulo) + "</strong><br>" + esc(item.legenda) + "</div>";
+        grid.appendChild(btn);
       });
+      items = Array.from(grid.querySelectorAll(".gallery-item"));
+    }
 
-      img.src = item.arquivo;
+    const galleryList = items.map(function (btn) {
+      const img = btn.querySelector("img");
+      return {
+        src: btn.dataset.src || (img ? img.getAttribute("src") : ""),
+        caption: btn.dataset.caption || (img ? img.getAttribute("alt") : "")
+      };
+    }).filter(function (item) { return !!item.src; });
 
+    items.forEach(function (btn) {
+      const img = btn.querySelector("img");
+      const src = btn.dataset.src || (img ? img.getAttribute("src") : "");
+      const caption = btn.dataset.caption || (img ? img.getAttribute("alt") : "");
+      if (!src) return;
       btn.addEventListener("click", function () {
-        if (btn.dataset.lightboxReady === "1") {
-          openLightbox(item.arquivo, item.titulo + " — " + item.legenda, loadedImages);
-        }
+        openLightbox(src, caption, galleryList);
       });
-
-      grid.appendChild(btn);
     });
   }
 
@@ -203,7 +158,6 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     window.BalletForms.renderDemoBannerIfNeeded("landing");
-    initHeroPhoto();
     initGallery();
     bindLightboxEvents();
     renderClasses();
