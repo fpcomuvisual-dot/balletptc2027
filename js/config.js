@@ -94,63 +94,58 @@ window.BALLET_CONFIG = {
   ],
 
   // ------------------------------------------------------------------------
-  // INTEGRAÇÃO COM GOOGLE APPS SCRIPT (OPCIONAL, RECOMENDADO)
-  // URL do Web App criado a partir de google-apps-script/controle-vagas.gs
-  // Retorna apenas a contagem anônima por turma (ex.: {"baby-class": 4}).
-  // Deixe "" para usar o Modo Demonstração (contagem local no navegador).
+  // INTEGRAÇÃO COM GOOGLE APPS SCRIPT (LIMITE GLOBAL DE 10 VAGAS / TURMA)
   // ------------------------------------------------------------------------
-  APPS_SCRIPT_VAGAS_URL: "",
+  APPS_SCRIPT_VAGAS_URL: "https://script.google.com/macros/s/AKfycbyXT1wDBg6P6bDp6UvMcMPl6xirFjgWhuplTW856o4fxuchJhcXKaf1_YHnVXwcFnIK/exec",
 
   // ------------------------------------------------------------------------
   // INTEGRAÇÃO COM GOOGLE FORMS (REMATRÍCULA E NOVA MATRÍCULA)
-  // Enquanto actionUrl estiver vazio (""), o site funciona em Modo Demonstração
-  // para você testar tudo e gerar comprovantes normalmente.
-  // Veja o passo a passo completo no arquivo README.md.
+  // Conectado à planilha "Respostas Ballet PTC 2027".
   // ------------------------------------------------------------------------
   GOOGLE_FORMS: {
     rematricula: {
-      actionUrl: "", // Ex.: "https://docs.google.com/forms/d/e/SEU_ID/formResponse"
+      actionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeFl-cfDSmwXXzJwCRK5mMPCvVCo0rbyle9YyDVPXWV2wEmHA/formResponse",
       entries: {
-        protocolo: "",
-        dataEnvio: "",
-        turmaAnterior: "",
-        tempoBallet: "",
-        turma2027: "",
-        nomeAluno: "",
-        dataNascimento: "",
-        idade: "",
-        cpfAluno: "",
-        endereco: "",
-        responsavelPrincipal: "",
-        contatoSecundario: "",
-        atualizacaoSaude: "",
-        aceiteTermos: "",
-        assinaturaStatus: ""
+        protocolo: "entry.357303275",
+        dataEnvio: "entry.1748910145",
+        turmaAnterior: "entry.1075271940",
+        tempoBallet: "entry.2134884881",
+        turma2027: "entry.1389961794",
+        nomeAluno: "entry.873572119",
+        dataNascimento: "entry.1176759570",
+        idade: "entry.580842270",
+        cpfAluno: "entry.1322838384",
+        endereco: "entry.423158651",
+        responsavelPrincipal: "entry.850546854",
+        contatoSecundario: "entry.505325727",
+        atualizacaoSaude: "entry.418264627",
+        aceiteTermos: "entry.1853220556",
+        assinaturaStatus: "entry.1040336070"
       }
     },
     matricula: {
-      actionUrl: "", // Ex.: "https://docs.google.com/forms/d/e/SEU_ID/formResponse"
+      actionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdfZiya0bShemOkC1tvQvfuG_IitYOm0kW87DU26a5Mm7r2zg/formResponse",
       entries: {
-        protocolo: "",
-        statusVaga: "", // "MATRÍCULA CONFIRMADA" ou "LISTA DE ESPERA"
-        dataEnvio: "",
-        turma: "",
-        nomeAluno: "",
-        sexo: "",
-        dataNascimento: "",
-        idade: "",
-        cpfAluno: "",
-        endereco: "",
-        historicoBallet: "",
-        maeEDados: "",
-        paiEDados: "",
-        emailResponsavel: "",
-        anamneseHistorico: "",
-        anamneseDiagnosticos: "",
-        anamneseSintomas: "",
-        anamneseRestricoesObjetivos: "",
-        aceiteTermos: "",
-        assinaturaStatus: ""
+        protocolo: "entry.19222501",
+        statusVaga: "entry.461161",
+        dataEnvio: "entry.1686489181",
+        turma: "entry.192129361",
+        nomeAluno: "entry.2115775062",
+        sexo: "entry.202428850",
+        dataNascimento: "entry.2097905231",
+        idade: "entry.27351195",
+        cpfAluno: "entry.1424675035",
+        endereco: "entry.913822401",
+        historicoBallet: "entry.768277518",
+        maeEDados: "entry.134429960",
+        paiEDados: "entry.1843484607",
+        emailResponsavel: "entry.1692384818",
+        anamneseHistorico: "entry.1622679432",
+        anamneseDiagnosticos: "entry.1819054514",
+        anamneseSintomas: "entry.1033369322",
+        anamneseRestricoesObjetivos: "entry.603753887",
+        aceiteTermos: "entry.1080708493",
+        assinaturaStatus: "entry.73127364"
       }
     }
   }

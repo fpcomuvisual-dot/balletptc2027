@@ -111,9 +111,9 @@ function criarFormPublico(titulo, descricao, spreadsheetId) {
   const form = FormApp.create(titulo);
   form.setDescription(descricao);
   form.setAcceptingResponses(true);
-  form.setRequireLogin(false);
-  form.setLimitOneResponsePerUser(false);
-  form.setCollectEmail(false);
+  try { form.setRequireLogin(false); } catch (e) {}
+  try { form.setLimitOneResponsePerUser(false); } catch (e) {}
+  try { form.setCollectEmail(false); } catch (e) {}
   form.setDestination(FormApp.DestinationType.SPREADSHEET, spreadsheetId);
   return form;
 }
