@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rematrícula 2027 — Ballet PTC | Paraguaçu Tênis Clube</title>
+  <link rel="icon" type="image/png" href="assets/logo/logo-ptc.png">
+  <meta name="description" content="Rematrícula online 2027 para alunas atuais do Ballet PTC. Confirme sua vaga e gere o comprovante imediatamente.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="demo-banner" class="demo-banner" style="display:none;"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo/logo-ptc.png" alt="Logo Paraguaçu Tênis Clube" class="brand-logo">
+        <span class="brand-text">
+          <span class="brand-title">Ballet PTC</span>
+          <span class="brand-sub">Rematrícula 2027</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="index.html" class="nav-back">← Voltar ao Início</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="form-hero">
+      <div class="container container-narrow">
+        <span class="eyebrow">Alunas Atuais · Temporada 2027</span>
+        <h1>Rematrícula Ballet PTC</h1>
+        <p>
+          Confirmação rápida para alunas que já participaram das aulas de Ballet no clube.
+          Ao final, você recebe o <strong>Comprovante de Rematrícula</strong> com protocolo.
+        </p>
+      </div>
+    </section>
+
+    <div class="container container-narrow">
+      <!-- Atalhos de seção -->
+      <div class="stepper" id="stepper" aria-label="Seções da rematrícula">
+        <a class="step-pill active" href="#rm-sec-1"><span class="step-num">1</span>Aluna e Turma</a>
+        <a class="step-pill" href="#rm-sec-2"><span class="step-num">2</span>Responsável e Saúde</a>
+        <a class="step-pill" href="#rm-sec-3"><span class="step-num">3</span>Termos e Assinatura</a>
+      </div>
+
+      <!-- Formulário -->
+      <div id="form-wrapper">
+        <form id="rematricula-form" class="form-card" novalidate>
+
+          <!-- Seção 1 -->
+          <section class="form-step" id="rm-sec-1">
+            <div class="step-heading">
+              <h2>1. Dados da Aluna e Turma 2027</h2>
+              <p>Confirme a identificação da aluna e informe a turma desejada para 2027.</p>
+            </div>
+
+            <div class="field-grid">
+              <div class="field col-12">
+                <label for="rm-aluno-nome">Nome completo do(a) aluno(a)<span class="req">*</span></label>
+                <input type="text" id="rm-aluno-nome" data-mask="name" data-validate="fullname" autocapitalize="words" autocomplete="name" required placeholder="Nome e sobrenome da criança">
+                <span class="field-error"></span>
+              </div>
+
+              <div class="field col-5">
+                <label for="rm-aluno-nasc">Data de nascimento<span class="req">*</span></label>
+                <input type="text" id="rm-aluno-nasc" data-mask="date" inputmode="numeric" maxlength="10" autocomplete="bday" required placeholder="DD/MM/AAAA (ex: 15/05/2019)">
+                <span class="field-hint">Digite apenas os números (ex: 22092018).</span>
+                <span class="field-error"></span>
+              </div>
+
+              <div class="field col-2">
+                <label for="rm-aluno-idade">Idade<span class="req">*</span></label>
+                <input type="text" id="rm-aluno-idade" data-mask="integer" inputmode="numeric" maxlength="2" data-min="2" data-max="99" required placeholder="Auto">
+                <span class="field-error"></span>
+              </div>
+
+              <div class="field col-5">
+                <label for="rm-aluno-cpf">CPF do(a) aluno(a)<span class="req">*</span></label>
+                <input type="text" id="rm-aluno-cpf" data-mask="cpf" inputmode="numeric" maxlength="14" required placeholder="000.000.000-00">
+                <span class="field-hint">Necessário para o Termo de Uso de Imagem.</span>
+                <span class="field-error"></span>
+              </div>
+
+              <div class="field col-6">
+                <label for="rm-turma-anterior">Turma em que participou anteriormente<span class="req">*</span></label>
+                <select id="rm-turma-anterior" required>
+                  <option value="">Selecione a turma anterior...</option>
+                </select>
+                <span class="field-error"></span>
+              </div>
+
+              <div class="field col-6">
+                <label for="rm-tempo-ballet">Há quanto tempo faz Ballet?<span class="req">*</span></label>
+                <select id="rm-tempo-ballet" required>
+                  <option value="">Selecione...</option>
+                  <option value="Menos de 6 meses">Menos de 6 meses</option>
+                  <option value="6 meses a 1 ano">6 meses a 1 ano</option>
+                  <option value="1 ano">1 ano</option>
+                  <option value="2 anos">2 anos</option>
+                  <option value="3 anos">3 anos</option>
+                  <option value="4 anos ou mais">4 anos ou mais</option>
+                </select>
+                <span class="field-error"></span>
+              </div>
+
+              <div class="field col-12">
+                <label for="rm-turma-2027">Turma desejada para 2027<span class="req">*</span></label>
+                <select id="rm-turma-2027" required>
+                  <option value="">Selecione a turma de 2027...</option>
+                </select>
+                <span class="field-hint">A professora confirmará eventuais ajustes de turma por faixa etária.</span>
+                <span class="field-error"></span>
+              </div>
+
+              <div class="field col-6">
+                <label for="rm-end-rua">Rua / Avenida<span class="req">*</span></label>
+                <input type="text" id="rm-end-rua" autocapitalize="words" required placeholder="Ex: Av. Siqueira Campos">
+                <span class="field-error"></span>
+              </div>
+
+              <div class="field col-3">
+                <label for="rm-end-num">Número<span class="req">*</span></label>
+                <input type="text" id="rm-end-num" inputmode="numeric" maxlength="8" required placeholder="Ex: 245 ou S/N">
+                <span class="field-error"></span>
+              </div>
+
+              <div class="field col-3">
+                <label for="rm-end-bairro">Bairro<span class="req">*</span></label>
+                <input type="text" id="rm-end-bairro" autocapitalize="words" required placeholder="Ex: Centro">
+                <span class="field-error"></span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Seção 2 -->
+          <section class="form-step" id="rm-sec-2">
+            <div class="step-heading">
+              <h2>2. Responsável e Atualização de Saúde</h2>
+              <p>Confirme o contato principal e avise apenas se houve alguma novidade médica desde o ano passado.</p>
+            </div>
+
+            <div class="form-section-title">Contato do Responsável</div>
+            <div class="field-grid">
+              <div class="field col-12">
+                <label for="rm-resp-nome">Nome completo do responsável principal (Mãe / Pai)<span class="req">*</span></label>
+                <input type="text" id="rm-resp-nome" data-mask="name" data-validate="fullname" autocapitalize="words" required placeholder="Nome e sobrenome">
+                <span class="field-error"></span>
+              </div>
+
+              <div class="field col-6">
+                <label for="rm-resp-whatsapp">Celular / WhatsApp<span class="req">*</span></label>
+                <input type="tel" id="rm-resp-whatsapp" data-mask="phone" inputmode="numeric" maxlength="15" autocomplete="tel" required placeholder="(18) 99999-9999">
+                <span class="field-error"></span>
+              </div>
+
+              <div class="field col-6">
+                <label for="rm-resp-email">E-mail principal<span class="req">*</span></label>
+                <input type="email" id="rm-resp-email" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="email" required placeholder="seuemail@exemplo.com">
+                <span class="field-error"></span>
+              </div>
+
+              <div class="field col-6">
+                <label for="rm-contato2-nome">Segundo contato (opcional)</label>
+                <input type="text" id="rm-contato2-nome" data-mask="name" autocapitalize="words" placeholder="Nome do pai, avó ou outro responsável">
+                <span class="field-error"></span>
+              </div>
+
+              <div class="field col-6">
+                <label for="rm-contato2-tel">Telefone do segundo contato</label>
+                <input type="tel" id="rm-contato2-tel" data-mask="phone" inputmode="numeric" maxlength="15" placeholder="(18) 99999-9999">
+                <span class="field-error"></span>
+              </div>
+            </div>
+
+            <div class="form-section-title">Saúde / Anamnese</div>
+            <div class="field">
+              <label>Houve alguma alteração de saúde, alergia, medicamento ou restrição médica desde o ano passado?</label>
+              <div class="chip-group">
+                <label class="chip-option">
+                  <input type="radio" name="rm_saude_alterada" value="Não" checked>
+                  <span>Não, dados de saúde mantidos</span>
+                </label>
+                <label class="chip-option">
+                  <input type="radio" name="rm_saude_alterada" value="Sim">
+                  <span>Sim, desejo atualizar</span>
+                </label>
+              </div>
+            </div>
+
+            <div id="rm-saude-box" class="conditional-box">
+              <div class="field-grid">
+                <div class="field col-6">
+                  <label for="rm-convenio">Convênio médico atual</label>
+                  <input type="text" id="rm-convenio" placeholder="Nome do convênio ou 'Não possui'">
+                </div>
+                <div class="field col-6">
+                  <label for="rm-alergias">Novas alergias</label>
+                  <input type="text" id="rm-alergias" placeholder="Ex.: medicamentos, alimentos...">
+                </div>
+                <div class="field col-6">
+                  <label for="rm-medicamentos">Medicamentos em uso</label>
+                  <input type="text" id="rm-medicamentos" placeholder="Descreva os medicamentos recentes">
+                </div>
+                <div class="field col-6">
+                  <label for="rm-restricoes">Lesões ou restrições médicas</label>
+                  <input type="text" id="rm-restricoes" placeholder="Ex.: lesão no joelho, orientação médica...">
+                </div>
+                <div class="field col-12">
+                  <label for="rm-saude-obs">Outras observações importantes para a professora</label>
+                  <textarea id="rm-saude-obs" placeholder="Registre aqui qualquer cuidado especial necessário durante as aulas."></textarea>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Seção 3 -->
+          <section class="form-step" id="rm-sec-3">
+            <div class="step-heading">
+              <h2>3. Disposições Gerais, Uso de Imagem e Assinatura</h2>
+              <p>Leia os termos abaixo, confirme sua concordância e assine digitalmente.</p>
+            </div>
+
+            <div class="legal-box">
+              <h3>Disposições Gerais — Aula de Ballet</h3>
+              <ul>
+                <li>Somente poderão participar das aulas os alunos inscritos.</li>
+                <li>Se a aluna tiver <strong>3 faltas no mês sem justificativa</strong>, o responsável será avisado da perda da vaga.</li>
+                <li>Caso haja desistência no decorrer do ano, favor avisar.</li>
+              </ul>
+            </div>
+
+            <div class="field" style="margin-bottom:14px;">
+              <label for="rm-assinatura-nome">Nome completo do responsável que está assinando<span class="req">*</span></label>
+              <input type="text" id="rm-assinatura-nome" data-mask="name" data-validate="fullname" autocapitalize="words" required placeholder="Nome e sobrenome do responsável">
+              <span class="field-error"></span>
+            </div>
+
+            <label class="accept-check field">
+              <span class="accept-check-row">
+                <input type="checkbox" id="rm-aceite-disp" required>
+                <span>Li e concordo com as <strong>Disposições Gerais</strong> e solicito a rematrícula na aula de Ballet PTC 2027.</span>
+              </span>
+              <span class="field-error"></span>
+            </label>
+
+            <div class="legal-box">
+              <h3>Termo de Autorização de Uso de Imagem</h3>
+              <p>
+                Eu, <span class="filled" id="preview-resp-nome">[Nome do Responsável]</span>, autorizo o menor de idade
+                <span class="filled" id="preview-aluno-nome">[Nome do(a) Aluno(a)]</span>, inscrito(a) no CPF sob o nº
+                <span class="filled" id="preview-aluno-cpf">[CPF do(a) Aluno(a)]</span>, a participar das aulas de
+                <strong>BALLET</strong>, autorizando a entidade a registrar imagens através de fotografias e/ou filmagens
+                e utilizá-las para a realização de: <strong>I)</strong> divulgação nas redes sociais do clube e professora,
+                <strong>II)</strong> divulgação em campanhas referentes ao projeto. A presente autorização se dá de forma
+                gratuita e por tempo indeterminado.
+              </p>
+            </div>
+
+            <label class="accept-check field">
+              <span class="accept-check-row">
+                <input type="checkbox" id="rm-aceite-imagem" required>
+                <span>Concordo e autorizo o <strong>Termo de Autorização de Uso de Imagem</strong> acima.</span>
+              </span>
+              <span class="field-error"></span>
+            </label>
+
+            <div class="field">
+              <label>Assinatura digital do responsável (opcional — desenhe com o dedo ou mouse)</label>
+              <div class="sig-wrap">
+                <canvas id="rm-sig-canvas" class="sig-canvas"></canvas>
+                <div class="sig-toolbar">
+                  <span>Assine acima da linha para sair no comprovante</span>
+                  <button type="button" class="btn btn-ghost btn-sm" id="rm-sig-clear">Limpar</button>
+                </div>
+              </div>
+              <div class="sig-date-line" id="rm-date-line"></div>
+            </div>
+          </section>
+
+          <!-- Botão final de inscrição -->
+          <div class="form-submit-area">
+            <div id="form-error-summary" class="alert alert-error" style="display:none;" role="alert"></div>
+            <button type="submit" class="btn btn-primary btn-lg btn-submit-full" id="btn-submit">
+              Fazer Inscrição
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Comprovante (exibido após envio) -->
+      <section id="comprovante-container" class="comprovante-section" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>Ballet PTC 2027 · Paraguaçu Tênis Clube</span>
+        <a href="index.html">Voltar à página inicial</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/vagas.js"></script>
+  <script src="js/forms-common.js"></script>
+  <script src="js/comprovante.js"></script>
+  <script src="js/rematricula.js"></script>
+</body>
+</html>
