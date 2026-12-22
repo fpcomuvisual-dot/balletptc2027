@@ -18,8 +18,10 @@ window.BALLET_CONFIG = {
   whatsapp: "",
 
   // ------------------------------------------------------------------------
-  // TURMAS 2027 — Limite de 10 vagas para novas matrículas.
-  // Quando atingir 10/10, novas inscrições entram automaticamente na LISTA DE ESPERA.
+  // TURMAS 2027 — Limite de vagas definido individualmente por turma:
+  // Baby Manhã (10), Baby 1 Tarde (10), Baby 2 Tarde (5),
+  // Prep 1 Iniciante (5), Prep 1 Avançado (5), Prep 1 Manhã nova (15).
+  // Total: 50 vagas abertas para novas matrículas.
   // "somenteRematricula: true" -> aparece somente na página de Rematrícula.
   // "turmaNovaProcura: true"   -> exibe aviso de abertura conforme a procura.
   // ------------------------------------------------------------------------
@@ -50,7 +52,7 @@ window.BALLET_CONFIG = {
       faixaEtaria: "5 a 6 anos",
       horario: "Terça e Quinta · 18h20 às 19h10",
       descricao: "Período tarde. Evolução da base infantil, postura, lateralidade e preparação para coreografias em grupo.",
-      limiteVagas: 10,
+      limiteVagas: 5,
       somenteRematricula: false,
       turmaNovaProcura: false
     },
@@ -60,7 +62,7 @@ window.BALLET_CONFIG = {
       faixaEtaria: "7 a 9 anos",
       horario: "Quarta e Sexta · 19h10 às 20h00",
       descricao: "Período tarde. Técnica clássica inicial com foco em alinhamento corporal, ritmo e repertório de palco.",
-      limiteVagas: 10,
+      limiteVagas: 5,
       somenteRematricula: false,
       turmaNovaProcura: false
     },
@@ -70,7 +72,7 @@ window.BALLET_CONFIG = {
       faixaEtaria: "10 a 14 anos",
       horario: "Terça e Quinta · 19h10 às 20h00",
       descricao: "Período tarde. Aperfeiçoamento de barra e centro, flexibilidade, resistência e expressividade artística.",
-      limiteVagas: 10,
+      limiteVagas: 5,
       somenteRematricula: false,
       turmaNovaProcura: false
     },
@@ -80,7 +82,7 @@ window.BALLET_CONFIG = {
       faixaEtaria: "7 a 10 anos",
       horario: "Terça e Quinta · 09h10 às 10h00",
       descricao: "Período manhã. Formação clássica com foco em postura, musicalidade e coordenação motora.",
-      limiteVagas: 10,
+      limiteVagas: 15,
       somenteRematricula: false,
       turmaNovaProcura: true,
       observacao: "Turma nova — será aberta conforme a procura."

@@ -313,7 +313,7 @@
       : "<div style='height:54px;display:flex;align-items:flex-end;justify-content:center;color:#8C7E87;font-size:12px;font-style:italic;'>Aceite eletrônico registrado</div>";
 
     const noteText = isWaitlist
-      ? "Seu cadastro foi registrado na <strong>Lista de Espera</strong> desta turma (limite de 10 vagas atingido). Assim que surgir disponibilidade ou nova turma, a professora entrará em contato pelo WhatsApp informado."
+      ? "Seu cadastro foi registrado na <strong>Lista de Espera</strong> desta turma (limite de vagas da turma atingido). Assim que surgir disponibilidade ou nova turma, a professora entrará em contato pelo WhatsApp informado."
       : "Guarde este comprovante (em PDF ou imagem). Caso prefira, clique em <strong>Enviar no WhatsApp</strong> para compartilhar seu protocolo com a professora.";
 
     container.innerHTML =

@@ -118,7 +118,7 @@
       banner.style.display = "flex";
       banner.innerHTML =
         "<div>" +
-          "<strong>Turma " + esc(info.turma.nome) + " atingiu o limite de 10/10 vagas</strong>" +
+          "<strong>Turma " + esc(info.turma.nome) + " atingiu o limite de " + info.status.limite + "/" + info.status.limite + " vagas</strong>" +
           "Você pode concluir normalmente este cadastro: ele será registrado na <strong>Lista de Espera</strong> " +
           "e você receberá um <strong>Comprovante de Lista de Espera</strong> oficial." +
         "</div>";
@@ -364,7 +364,7 @@
       statusKey: isWaitlist ? "waitlist" : "ok",
       titulo: isWaitlist ? "Comprovante de Lista de Espera" : "Comprovante de Matrícula",
       statusLabel: isWaitlist
-        ? "⏳ Turma lotada (10/10) — Lista de Espera"
+        ? "⏳ Turma lotada (" + turmaObj.limiteVagas + "/" + turmaObj.limiteVagas + ") — Lista de Espera"
         : turmaObj.turmaNovaProcura
           ? "✓ Pré-reserva registrada (#" + Math.min(vagaNumero, turmaObj.limiteVagas) + " de " + turmaObj.limiteVagas + ") · Abertura conforme procura"
           : "✓ Vaga reservada (#" + Math.min(vagaNumero, turmaObj.limiteVagas) + " de " + turmaObj.limiteVagas + ")",

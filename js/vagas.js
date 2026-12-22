@@ -102,12 +102,13 @@
         pct: 100,
         level: "full",
         badgeClass: "badge-full",
-        label: "Lotada (10/10) · Lista de Espera",
+        label: "Lotada (" + limite + "/" + limite + ") · Lista de Espera",
         shortLabel: "Lista de Espera"
       };
     }
 
-    if (restantes <= 3) {
+    const warnThreshold = limite <= 5 ? 2 : 3;
+    if (restantes <= warnThreshold) {
       return {
         lotada: false,
         limite: limite,

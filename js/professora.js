@@ -107,6 +107,11 @@
     document.getElementById("kpi-ativas").textContent = r.totalAtivas || 0;
     document.getElementById("kpi-rematriculas").textContent = r.totalRematriculas || 0;
     document.getElementById("kpi-matriculas").textContent = r.totalMatriculas || 0;
+    const totalVagasAbertas = (cfg.turmas || [])
+      .filter(function (t) { return !t.somenteRematricula; })
+      .reduce(function (acc, t) { return acc + (t.limiteVagas || 0); }, 0);
+    const matSub = document.getElementById("kpi-matriculas-sub");
+    if (matSub) matSub.textContent = "Vagas ocupadas (/" + totalVagasAbertas + ")";
     document.getElementById("kpi-espera").textContent = r.totalEspera || 0;
     document.getElementById("dash-updated").textContent = "Atualizado em " + (data.atualizadoEm || "agora");
 
