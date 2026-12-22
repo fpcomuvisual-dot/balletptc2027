@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel da Professora — Ballet PTC 2027</title>
+  <link rel="icon" type="image/png" href="assets/logo/logo-ptc.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dash-body">
+  <!-- Cabeçalho -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="professora.html" class="brand">
+        <img src="assets/logo/logo-ptc.png" alt="Logo Paraguaçu Tênis Clube" class="brand-logo">
+        <span class="brand-text">
+          <span class="brand-title">Ballet PTC</span>
+          <span class="brand-sub">Painel da Professora</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="index.html" class="nav-back">Ver Site</a>
+        <button type="button" id="btn-logout-top" class="btn btn-ghost btn-sm" style="display:none;">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- TELA DE LOGIN -->
+    <section id="login-screen" class="dash-login-wrap">
+      <div class="dash-login-card">
+        <img src="assets/logo/logo-ptc.png" alt="Logo PTC" class="dash-login-logo">
+        <span class="eyebrow" style="justify-content:center;margin-bottom:8px;">Acesso Restrito</span>
+        <h1>Painel da Professora</h1>
+        <p>Digite a senha para acompanhar turmas, fichas de saúde, rematrículas e lista de espera em tempo real.</p>
+
+        <form id="login-form" class="dash-login-form" novalidate>
+          <div class="field">
+            <label for="pin-input">Senha de acesso</label>
+            <div class="pin-wrap">
+              <input type="password" id="pin-input" required placeholder="Digite a senha" autocomplete="current-password">
+              <button type="button" id="toggle-pin" class="pin-toggle" aria-label="Mostrar senha">👁</button>
+            </div>
+          </div>
+
+          <label class="dash-remember">
+            <input type="checkbox" id="remember-pin" checked>
+            <span>Manter conectado neste aparelho</span>
+          </label>
+
+          <div id="login-error" class="alert alert-error" style="display:none;margin-bottom:0;" role="alert"></div>
+
+          <button type="submit" id="btn-login" class="btn btn-primary btn-lg btn-submit-full">
+            Entrar no Painel
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- DASHBOARD PRINCIPAL -->
+    <section id="dashboard-screen" class="dash-screen no-print" style="display:none;">
+      <div class="container">
+        <!-- Barra de topo com ações -->
+        <div class="dash-toolbar">
+          <div>
+            <span class="eyebrow">Temporada 2027 · Ao vivo</span>
+            <h1 class="dash-heading">Resumo das Inscrições</h1>
+            <p class="dash-updated" id="dash-updated">Carregando dados...</p>
+          </div>
+          <div class="dash-toolbar-actions">
+            <button type="button" id="btn-refresh" class="btn btn-secondary btn-sm">🔄 Atualizar</button>
+            <button type="button" id="btn-print-list" class="btn btn-primary btn-sm">🖨️ Imprimir Lista</button>
+            <a id="btn-open-sheet" href="#" target="_blank" rel="noopener" class="btn btn-gold btn-sm">📊 Abrir Planilha</a>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Alunas Ativas</span>
+            <strong class="kpi-value" id="kpi-ativas">—</strong>
+            <span class="kpi-sub">Rematrículas + Matrículas</span>
+          </div>
+          <div class="kpi-card kpi-gold">
+            <span class="kpi-label">Rematrículas</span>
+            <strong class="kpi-value" id="kpi-rematriculas">—</strong>
+            <span class="kpi-sub">Alunas veteranas 2027</span>
+          </div>
+          <div class="kpi-card kpi-ok">
+            <span class="kpi-label">Novas Matrículas</span>
+            <strong class="kpi-value" id="kpi-matriculas">—</strong>
+            <span class="kpi-sub">Vagas ocupadas (/60)</span>
+          </div>
+          <div class="kpi-card kpi-full">
+            <span class="kpi-label">Lista de Espera</span>
+            <strong class="kpi-value" id="kpi-espera">—</strong>
+            <span class="kpi-sub">Aguardando vaga</span>
+          </div>
+        </div>
+
+        <!-- Alerta rápido de saúde -->
+        <div id="health-shortcut" class="dash-health-bar" style="display:none;">
+          <button type="button" id="btn-filter-health" class="health-shortcut-btn">
+            🩺 <strong id="kpi-saude">0</strong> aluna(s) com alerta de saúde / alergia / atualização — tocar para ver
+          </button>
+        </div>
+
+        <!-- Mapa visual das 7 turmas -->
+        <div class="dash-section">
+          <div class="dash-section-head">
+            <h2>Mapa das 7 Turmas</h2>
+            <p>Toque em qualquer turma para filtrar a lista de alunas abaixo.</p>
+          </div>
+          <div id="dash-turmas" class="dash-turmas-grid"></div>
+        </div>
+
+        <!-- Lista de Alunas com Busca e Filtros -->
+        <div class="dash-section">
+          <div class="dash-section-head">
+            <h2>Alunas Inscritas</h2>
+            <div id="active-turma-chip" style="display:none;"></div>
+          </div>
+
+          <div class="dash-controls">
+            <input type="search" id="dash-search" class="dash-search" placeholder="🔎 Buscar por nome da aluna, responsável ou protocolo...">
+
+            <div class="dash-tabs" id="dash-tabs" role="tablist">
+              <button type="button" class="dash-tab active" data-filter="todas">Todas</button>
+              <button type="button" class="dash-tab" data-filter="matricula">Matrículas</button>
+              <button type="button" class="dash-tab" data-filter="rematricula">Rematrículas</button>
+              <button type="button" class="dash-tab" data-filter="espera">Lista de Espera</button>
+              <button type="button" class="dash-tab" data-filter="saude">🩺 Saúde</button>
+              <button type="button" class="dash-tab" data-filter="desistencia">Desistências</button>
+            </div>
+          </div>
+
+          <div id="dash-count-info" class="dash-count-info"></div>
+          <div id="dash-alunos" class="dash-alunos-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: Ficha Completa & Anamnese -->
+  <div id="student-modal" class="modal-backdrop no-print" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker" id="modal-kicker">Ficha da Aluna</span>
+          <h3 id="modal-title">Nome da Aluna</h3>
+        </div>
+        <button type="button" id="modal-close" class="modal-close" aria-label="Fechar ficha">×</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- FOLHA DE CHAMADA PARA IMPRESSÃO (visível apenas no @media print) -->
+  <section id="print-sheet" class="print-sheet"></section>
+
+  <!-- Toast de feedback -->
+  <div id="dash-toast" class="dash-toast no-print" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/forms-common.js"></script>
+  <script src="js/professora.js"></script>
+</body>
+</html>
