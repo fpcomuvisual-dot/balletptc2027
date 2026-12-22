@@ -107,15 +107,40 @@
 
     grid.innerHTML = "";
     cfg.turmas.forEach(function (turma) {
+      const card = document.createElement("article");
+      card.className = "class-card";
+
+      if (turma.somenteRematricula) {
+        card.innerHTML =
+          "<div class='class-card-top'>" +
+            "<div>" +
+              "<div class='class-age'>" + esc(turma.faixaEtaria) + "</div>" +
+              "<h3>" + esc(turma.nome) + "</h3>" +
+            "</div>" +
+            "<span class='badge badge-gold'>Só Rematrícula</span>" +
+          "</div>" +
+
+          "<div class='class-schedule'>🕒 " + esc(turma.horario) + "</div>" +
+          "<p class='class-desc'>" + esc(turma.descricao) + "</p>" +
+          "<p class='class-note'><strong>Turma fechada:</strong> " + esc(turma.observacao || "Exclusiva para alunas em rematrícula.") + "</p>" +
+
+          "<div class='class-card-foot'>" +
+            "<a href='rematricula.html' class='btn btn-gold btn-sm'>Ir para Rematrícula</a>" +
+          "</div>";
+
+        grid.appendChild(card);
+        return;
+      }
+
       const ocupadas = counts[turma.id] || 0;
       const st = window.BalletVagas.getTurmaStatus(turma, ocupadas);
       totalOcupadas.sum += Math.min(ocupadas, turma.limiteVagas);
 
-      const card = document.createElement("article");
-      card.className = "class-card";
-
       const btnClass = st.lotada ? "btn-waitlist" : "btn-primary";
       const btnText = st.lotada ? "Entrar na Lista de Espera" : "Matricular nesta turma";
+      const noteHtml = turma.turmaNovaProcura
+        ? "<p class='class-note'><strong>Turma nova:</strong> " + esc(turma.observacao || "Será aberta conforme a procura.") + "</p>"
+        : "";
 
       card.innerHTML =
         "<div class='class-card-top'>" +
@@ -123,11 +148,14 @@
             "<div class='class-age'>" + esc(turma.faixaEtaria) + "</div>" +
             "<h3>" + esc(turma.nome) + "</h3>" +
           "</div>" +
-          "<span class='badge " + st.badgeClass + "'>" + esc(st.shortLabel) + "</span>" +
+          "<span class='badge " + (turma.turmaNovaProcura && !st.lotada ? "badge-gold" : st.badgeClass) + "'>" +
+            esc(turma.turmaNovaProcura && !st.lotada ? "Nova · Conforme procura" : st.shortLabel) +
+          "</span>" +
         "</div>" +
 
         "<div class='class-schedule'>🕒 " + esc(turma.horario) + "</div>" +
         "<p class='class-desc'>" + esc(turma.descricao) + "</p>" +
+        noteHtml +
 
         "<div class='spots-wrap'>" +
           "<div class='spots-label'>" +
@@ -150,7 +178,9 @@
 
     const summaryEl = document.getElementById("hero-spots-summary");
     if (summaryEl) {
-      const totalVagas = cfg.turmas.reduce(function (acc, t) { return acc + t.limiteVagas; }, 0);
+      const totalVagas = cfg.turmas
+        .filter(function (t) { return !t.somenteRematricula; })
+        .reduce(function (acc, t) { return acc + t.limiteVagas; }, 0);
       const disp = Math.max(0, totalVagas - totalOcupadas.sum);
       summaryEl.textContent = disp + " / " + totalVagas;
     }

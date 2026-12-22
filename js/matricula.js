@@ -90,12 +90,28 @@
 
   function updateWaitlistUI() {
     const banner = document.getElementById("waitlist-banner");
+    const novaBanner = document.getElementById("turma-nova-banner");
     const submitBtn = document.getElementById("btn-submit");
     const info = getSelectedTurmaStatus();
 
     if (!info) {
       banner.style.display = "none";
+      if (novaBanner) novaBanner.style.display = "none";
       return;
+    }
+
+    if (novaBanner) {
+      if (info.turma.turmaNovaProcura) {
+        novaBanner.style.display = "flex";
+        novaBanner.innerHTML =
+          "<div>" +
+            "<strong>Turma nova em formação (abertura conforme a procura)</strong>" +
+            "A turma <strong>" + esc(info.turma.nome) + "</strong> (" + esc(info.turma.horario) + ") será aberta conforme a procura. " +
+            "Seu cadastro garante prioridade na abertura da turma." +
+          "</div>";
+      } else {
+        novaBanner.style.display = "none";
+      }
     }
 
     if (info.status.lotada) {
@@ -119,6 +135,7 @@
     const container = document.getElementById("turma-selector");
     if (!container) return;
 
+    const turmasMatricula = cfg.turmas.filter(function (t) { return !t.somenteRematricula; });
     const params = new URLSearchParams(window.location.search);
     const paramTurma = params.get("turma");
 
@@ -126,14 +143,11 @@
     countsCache = result.counts;
     countsSource = result.source;
 
-    if (paramTurma && window.BalletVagas.getTurmaById(paramTurma)) {
-      selectedTurmaId = paramTurma;
-    } else {
-      selectedTurmaId = cfg.turmas[0].id;
-    }
+    const turmaParamValida = turmasMatricula.find(function (t) { return t.id === paramTurma; });
+    selectedTurmaId = turmaParamValida ? turmaParamValida.id : turmasMatricula[0].id;
 
     container.innerHTML = "";
-    cfg.turmas.forEach(function (turma) {
+    turmasMatricula.forEach(function (turma) {
       const st = window.BalletVagas.getTurmaStatus(turma, countsCache[turma.id] || 0);
       const isSelected = turma.id === selectedTurmaId;
 
@@ -144,6 +158,10 @@
         (st.lotada ? " is-full" : "");
       label.dataset.turmaId = turma.id;
 
+      const novaTag = turma.turmaNovaProcura
+        ? "<div class='turma-option-meta' style='color:#7A5C29;font-weight:600;'>★ Turma nova · abertura conforme procura</div>"
+        : "";
+
       label.innerHTML =
         "<input type='radio' name='mt_turma' value='" + esc(turma.id) + "'" + (isSelected ? " checked" : "") + " required>" +
         "<div class='turma-option-head'>" +
@@ -151,6 +169,7 @@
           "<span class='badge " + st.badgeClass + "'>" + st.displayUsed + "/" + st.limite + "</span>" +
         "</div>" +
         "<div class='turma-option-meta'>" + esc(turma.faixaEtaria) + " · " + esc(turma.horario) + "</div>" +
+        novaTag +
         "<div class='turma-option-meta' style='font-weight:600;color:" +
           (st.lotada ? "var(--full-text)" : st.level === "warn" ? "var(--warn-text)" : "var(--ok-text)") +
         ";'>" + esc(st.label) + "</div>";
@@ -222,7 +241,11 @@
     const dataHora = F.getTimestampBR(now);
     const cidadeData = cfg.cidade + ", " + F.getDateExtenso(now);
 
-    const statusVagaTexto = isWaitlist ? "LISTA DE ESPERA" : "MATRÍCULA CONFIRMADA";
+    const statusVagaTexto = isWaitlist
+      ? "LISTA DE ESPERA"
+      : turmaObj.turmaNovaProcura
+        ? "MATRÍCULA (TURMA NOVA - PROCURA)"
+        : "MATRÍCULA CONFIRMADA";
     const vagaNumero = ocupadasAntes + 1;
 
     // Coleta de dados gerais
@@ -342,7 +365,9 @@
       titulo: isWaitlist ? "Comprovante de Lista de Espera" : "Comprovante de Matrícula",
       statusLabel: isWaitlist
         ? "⏳ Turma lotada (10/10) — Lista de Espera"
-        : "✓ Vaga reservada (#" + Math.min(vagaNumero, turmaObj.limiteVagas) + " de " + turmaObj.limiteVagas + ")",
+        : turmaObj.turmaNovaProcura
+          ? "✓ Pré-reserva registrada (#" + Math.min(vagaNumero, turmaObj.limiteVagas) + " de " + turmaObj.limiteVagas + ") · Abertura conforme procura"
+          : "✓ Vaga reservada (#" + Math.min(vagaNumero, turmaObj.limiteVagas) + " de " + turmaObj.limiteVagas + ")",
       protocolo: protocolo,
       dataHora: dataHora,
       nomeAluno: nomeAluno,

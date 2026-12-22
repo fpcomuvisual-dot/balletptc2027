@@ -15,16 +15,22 @@
     if (!sel2027) return;
 
     cfg.turmas.forEach(function (t) {
+      const tag = t.somenteRematricula
+        ? " [Turma fechada · Ponta]"
+        : t.turmaNovaProcura
+          ? " [Turma nova · conforme procura]"
+          : "";
+
       if (selAnterior) {
         const optA = document.createElement("option");
         optA.value = t.nome;
-        optA.textContent = t.nome + " (" + t.faixaEtaria + ")";
+        optA.textContent = t.nome + " (" + t.faixaEtaria + ")" + (t.somenteRematricula ? " [Ponta]" : "");
         selAnterior.appendChild(optA);
       }
 
       const opt = document.createElement("option");
       opt.value = t.id;
-      opt.textContent = t.nome + " — " + t.faixaEtaria + " (" + t.horario + ")";
+      opt.textContent = t.nome + " — " + t.faixaEtaria + " (" + t.horario + ")" + tag;
       sel2027.appendChild(opt);
     });
   }

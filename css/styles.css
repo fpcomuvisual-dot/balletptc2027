@@ -997,6 +997,16 @@ p {
   line-height: 1.55;
 }
 
+.class-note {
+  font-size: 12.8px;
+  line-height: 1.45;
+  color: #6B4F20;
+  background: var(--gold-soft);
+  border: 1px solid #E7D2AC;
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+}
+
 .spots-wrap {
   background: var(--surface-soft);
   border: 1px solid var(--border);

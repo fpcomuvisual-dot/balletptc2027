@@ -21,7 +21,14 @@
  */
 
 const ABA_RESPOSTAS = ""; // Deixe "" para usar automaticamente a primeira aba da planilha.
-const TURMA_IDS = ["baby-class", "infantil-1", "infantil-2", "juvenil"];
+const TURMA_IDS = [
+  "baby-manha",
+  "baby-1-tarde",
+  "baby-2-tarde",
+  "prep-1-iniciante",
+  "prep-1-avancado",
+  "prep-1-manha"
+];
 const LIMITE_POR_TURMA = 10;
 
 function doGet() {
@@ -59,14 +66,7 @@ function doGet() {
         const turmaText = turmaCol >= 0 ? String(row[turmaCol] || "").toLowerCase() : row.join(" ").toLowerCase();
 
         TURMA_IDS.forEach(function (id) {
-          if (
-            turmaText.indexOf("[" + id + "]") !== -1 ||
-            turmaText.indexOf(id) !== -1 ||
-            (id === "baby-class" && turmaText.indexOf("baby") !== -1) ||
-            (id === "infantil-1" && (turmaText.indexOf("infantil i") !== -1 && turmaText.indexOf("infantil ii") === -1)) ||
-            (id === "infantil-2" && turmaText.indexOf("infantil ii") !== -1) ||
-            (id === "juvenil" && turmaText.indexOf("juvenil") !== -1)
-          ) {
+          if (turmaText.indexOf("[" + id + "]") !== -1 || turmaText.indexOf(id) !== -1) {
             counts[id] += 1;
           }
         });

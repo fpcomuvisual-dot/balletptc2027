@@ -18,41 +18,83 @@ window.BALLET_CONFIG = {
   whatsapp: "",
 
   // ------------------------------------------------------------------------
-  // TURMAS 2027 — Cada turma tem limite máximo de 10 vagas para novas matrículas.
+  // TURMAS 2027 — Limite de 10 vagas para novas matrículas.
   // Quando atingir 10/10, novas inscrições entram automaticamente na LISTA DE ESPERA.
+  // "somenteRematricula: true" -> aparece somente na página de Rematrícula.
+  // "turmaNovaProcura: true"   -> exibe aviso de abertura conforme a procura.
   // ------------------------------------------------------------------------
   turmas: [
     {
-      id: "baby-class",
-      nome: "Baby Class",
-      faixaEtaria: "3 a 5 anos",
-      horario: "Terça e Quinta · 18h00 às 18h45",
-      descricao: "Primeiro contato com o ballet de forma lúdica, desenvolvendo coordenação motora, ritmo, equilíbrio e expressão.",
-      limiteVagas: 10
+      id: "baby-manha",
+      nome: "Baby Class — Manhã",
+      faixaEtaria: "3 a 6 anos",
+      horario: "Terça e Quinta · 10h00 às 10h50",
+      descricao: "Período manhã. Primeiro contato com o ballet de forma lúdica, desenvolvendo coordenação, ritmo e expressão.",
+      limiteVagas: 10,
+      somenteRematricula: false,
+      turmaNovaProcura: false
     },
     {
-      id: "infantil-1",
-      nome: "Ballet Infantil I",
-      faixaEtaria: "6 a 8 anos",
-      horario: "Terça e Quinta · 18h50 às 19h40",
-      descricao: "Base clássica infantil com foco em postura, musicalidade, disciplina leve e preparação para coreografias em grupo.",
-      limiteVagas: 10
+      id: "baby-1-tarde",
+      nome: "Baby Class 1 — Tarde",
+      faixaEtaria: "3 a 4 anos",
+      horario: "Quarta e Sexta · 18h20 às 19h10",
+      descricao: "Período tarde. Turma voltada para os primeiros passos, musicalidade e equilíbrio de forma leve e divertida.",
+      limiteVagas: 10,
+      somenteRematricula: false,
+      turmaNovaProcura: false
     },
     {
-      id: "infantil-2",
-      nome: "Ballet Infantil II",
-      faixaEtaria: "9 a 11 anos",
-      horario: "Segunda e Quarta · 18h00 às 19h00",
-      descricao: "Evolução técnica de barra e centro, flexibilidade, alinhamento corporal e repertório de palco.",
-      limiteVagas: 10
+      id: "baby-2-tarde",
+      nome: "Baby Class 2 — Tarde",
+      faixaEtaria: "5 a 6 anos",
+      horario: "Terça e Quinta · 18h20 às 19h10",
+      descricao: "Período tarde. Evolução da base infantil, postura, lateralidade e preparação para coreografias em grupo.",
+      limiteVagas: 10,
+      somenteRematricula: false,
+      turmaNovaProcura: false
     },
     {
-      id: "juvenil",
-      nome: "Ballet Juvenil",
-      faixaEtaria: "A partir de 12 anos",
-      horario: "Segunda e Quarta · 19h05 às 20h15",
-      descricao: "Aperfeiçoamento técnico clássico, resistência, expressividade artística e preparação para o espetáculo anual.",
-      limiteVagas: 10
+      id: "prep-1-iniciante",
+      nome: "Preparatório 1 Iniciante — Tarde",
+      faixaEtaria: "7 a 9 anos",
+      horario: "Quarta e Sexta · 19h10 às 20h00",
+      descricao: "Período tarde. Técnica clássica inicial com foco em alinhamento corporal, ritmo e repertório de palco.",
+      limiteVagas: 10,
+      somenteRematricula: false,
+      turmaNovaProcura: false
+    },
+    {
+      id: "prep-1-avancado",
+      nome: "Preparatório 1 Avançado — Tarde",
+      faixaEtaria: "10 a 14 anos",
+      horario: "Terça e Quinta · 19h10 às 20h00",
+      descricao: "Período tarde. Aperfeiçoamento de barra e centro, flexibilidade, resistência e expressividade artística.",
+      limiteVagas: 10,
+      somenteRematricula: false,
+      turmaNovaProcura: false
+    },
+    {
+      id: "prep-1-manha",
+      nome: "Preparatório 1 — Manhã",
+      faixaEtaria: "7 a 10 anos",
+      horario: "Terça e Quinta · 09h10 às 10h00",
+      descricao: "Período manhã. Formação clássica com foco em postura, musicalidade e coordenação motora.",
+      limiteVagas: 10,
+      somenteRematricula: false,
+      turmaNovaProcura: true,
+      observacao: "Turma nova — será aberta conforme a procura."
+    },
+    {
+      id: "prep-2-ponta",
+      nome: "Preparatório 2 — Iniciação de Ponta",
+      faixaEtaria: "10 a 14 anos",
+      horario: "Terça, Quarta e Quinta · Período Tarde",
+      descricao: "Turma fechada para iniciação de ponta. Acompanhamento técnico intensivo em três dias semanais.",
+      limiteVagas: 0,
+      somenteRematricula: true,
+      turmaNovaProcura: false,
+      observacao: "Turma fechada para iniciação de ponta — exclusiva para rematrícula."
     }
   ],
 
