@@ -109,25 +109,79 @@
           </button>
         </div>
 
+        <!-- Barra de Busca por Nome, Turma e Idade (visível logo no topo) -->
+        <div class="dash-filter-bar" aria-label="Buscar e filtrar alunas">
+          <div class="dash-filter-grid">
+            <div class="field">
+              <label for="dash-search">Buscar por nome, idade ou responsável</label>
+              <input type="search" id="dash-search" class="dash-search" placeholder="🔎 Ex.: Maria, 6 anos, protocolo...">
+            </div>
+
+            <div class="field">
+              <label for="dash-turma-select">Filtrar por turma</label>
+              <select id="dash-turma-select">
+                <option value="">Todas as turmas</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="dash-idade-select">Filtrar por idade</label>
+              <select id="dash-idade-select">
+                <option value="">Todas as idades</option>
+                <optgroup label="Faixas etárias">
+                  <option value="3-4">3 a 4 anos</option>
+                  <option value="5-6">5 a 6 anos</option>
+                  <option value="7-9">7 a 9 anos</option>
+                  <option value="10-14">10 a 14 anos</option>
+                  <option value="15+">15 anos ou mais</option>
+                </optgroup>
+                <optgroup label="Idade exata">
+                  <option value="3">3 anos</option>
+                  <option value="4">4 anos</option>
+                  <option value="5">5 anos</option>
+                  <option value="6">6 anos</option>
+                  <option value="7">7 anos</option>
+                  <option value="8">8 anos</option>
+                  <option value="9">9 anos</option>
+                  <option value="10">10 anos</option>
+                  <option value="11">11 anos</option>
+                  <option value="12">12 anos</option>
+                  <option value="13">13 anos</option>
+                  <option value="14">14 anos</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="dash-filter-clear-wrap">
+              <button type="button" id="btn-clear-filters" class="btn btn-ghost btn-sm" style="display:none;min-height:48px;">
+                Limpar filtros
+              </button>
+            </div>
+          </div>
+
+          <div id="dash-filter-status" class="dash-filter-status" style="display:none;"></div>
+        </div>
+
         <!-- Mapa visual das 7 turmas -->
         <div class="dash-section">
           <div class="dash-section-head">
-            <h2>Mapa das 7 Turmas</h2>
-            <p>Toque em qualquer turma para filtrar a lista de alunas abaixo.</p>
+            <div>
+              <h2>Mapa das 7 Turmas</h2>
+              <p>Toque em qualquer turma para filtrar a lista de alunas.</p>
+            </div>
+            <button type="button" id="btn-toggle-turmas" class="btn btn-ghost btn-sm">Ocultar mapa</button>
           </div>
           <div id="dash-turmas" class="dash-turmas-grid"></div>
         </div>
 
-        <!-- Lista de Alunas com Busca e Filtros -->
-        <div class="dash-section">
+        <!-- Lista de Alunas com Filtros de Status -->
+        <div class="dash-section" id="dash-alunos-section">
           <div class="dash-section-head">
             <h2>Alunas Inscritas</h2>
             <div id="active-turma-chip" style="display:none;"></div>
           </div>
 
           <div class="dash-controls">
-            <input type="search" id="dash-search" class="dash-search" placeholder="🔎 Buscar por nome da aluna, responsável ou protocolo...">
-
             <div class="dash-tabs" id="dash-tabs" role="tablist">
               <button type="button" class="dash-tab active" data-filter="todas">Todas</button>
               <button type="button" class="dash-tab" data-filter="matricula">Matrículas</button>

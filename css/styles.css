@@ -2664,6 +2664,52 @@ a.step-pill:hover {
   cursor: pointer;
 }
 
+.dash-filter-bar {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 14px;
+}
+
+.dash-filter-grid {
+  display: grid;
+  grid-template-columns: 2fr 1.35fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.dash-filter-bar .field label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.dash-filter-bar .dash-search {
+  border-radius: var(--radius-sm);
+}
+
+.dash-filter-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-strong);
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.dash-filter-status .jump-link {
+  color: var(--rose);
+  font-weight: 700;
+  font-size: 13px;
+}
+
 .dash-controls {
   display: flex;
   flex-direction: column;
@@ -3000,6 +3046,12 @@ a.step-pill:hover {
 @media (max-width: 760px) {
   .kpi-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .dash-filter-grid {
+    grid-template-columns: 1fr;
+  }
+  .dash-filter-clear-wrap .btn {
+    width: 100%;
   }
   .dash-toolbar-actions {
     width: 100%;

@@ -13,8 +13,66 @@
   let dashboardData = null;
   let activeFilter = "todas";
   let activeTurmaId = "";
+  let activeIdade = "";
   let searchQuery = "";
   let activeStudent = null;
+
+  function extractAgeNumber(idadeStr) {
+    const m = String(idadeStr || "").match(/\d+/);
+    return m ? parseInt(m[0], 10) : null;
+  }
+
+  function matchesAgeFilter(idadeStr, filterVal) {
+    if (!filterVal) return true;
+    const age = extractAgeNumber(idadeStr);
+    if (age === null) return false;
+    if (filterVal === "15+") return age >= 15;
+    if (filterVal.indexOf("-") !== -1) {
+      const parts = filterVal.split("-");
+      return age >= parseInt(parts[0], 10) && age <= parseInt(parts[1], 10);
+    }
+    return age === parseInt(filterVal, 10);
+  }
+
+  function populateTurmaFilterSelect() {
+    const sel = document.getElementById("dash-turma-select");
+    if (!sel) return;
+    sel.innerHTML = "<option value=''>Todas as turmas</option>";
+    (cfg.turmas || []).forEach(function (t) {
+      const opt = document.createElement("option");
+      opt.value = t.id;
+      opt.textContent = t.nome + " (" + t.faixaEtaria + ")";
+      sel.appendChild(opt);
+    });
+  }
+
+  function syncFilterUI() {
+    const turmaSel = document.getElementById("dash-turma-select");
+    const idadeSel = document.getElementById("dash-idade-select");
+    const searchEl = document.getElementById("dash-search");
+    const clearBtn = document.getElementById("btn-clear-filters");
+    if (turmaSel && turmaSel.value !== activeTurmaId) turmaSel.value = activeTurmaId;
+    if (idadeSel && idadeSel.value !== activeIdade) idadeSel.value = activeIdade;
+    if (searchEl && searchEl.value !== searchQuery) searchEl.value = searchQuery;
+
+    const hasAny = !!(activeTurmaId || activeIdade || searchQuery.trim() || activeFilter !== "todas");
+    if (clearBtn) clearBtn.style.display = hasAny ? "inline-flex" : "none";
+  }
+
+  function clearAllFilters() {
+    activeTurmaId = "";
+    activeIdade = "";
+    searchQuery = "";
+    activeFilter = "todas";
+    document.querySelectorAll(".dash-tab").forEach(function (t) {
+      t.classList.toggle("active", t.dataset.filter === "todas");
+    });
+    syncFilterUI();
+    if (dashboardData) {
+      renderTurmas(dashboardData);
+      renderStudents();
+    }
+  }
 
   function showToast(msg, isError) {
     const el = document.getElementById("dash-toast");
@@ -181,8 +239,13 @@
       btn.addEventListener("click", function () {
         const tid = btn.dataset.turmaId;
         activeTurmaId = activeTurmaId === tid ? "" : tid;
+        syncFilterUI();
         renderTurmas(dashboardData);
         renderStudents();
+        if (activeTurmaId) {
+          const sec = document.getElementById("dash-alunos-section");
+          if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       });
     });
   }
@@ -193,6 +256,7 @@
 
     return dashboardData.registros.filter(function (rec) {
       if (activeTurmaId && rec.turmaId !== activeTurmaId) return false;
+      if (activeIdade && !matchesAgeFilter(rec.idade, activeIdade)) return false;
 
       if (activeFilter === "todas") {
         if (rec.status === "desistencia") return false;
@@ -209,9 +273,10 @@
       }
 
       if (q) {
+        const turmaNome = (getTurmaInfo(rec.turmaId) || {}).nome || "";
         const hay = [
-          rec.nomeAluno, rec.protocolo, rec.responsavelPrincipal,
-          rec.maeEDados, rec.paiEDados, rec.turmaTexto
+          rec.nomeAluno, rec.idade, turmaNome, rec.turmaTexto,
+          rec.protocolo, rec.responsavelPrincipal, rec.maeEDados, rec.paiEDados
         ].join(" ").toLowerCase();
         if (hay.indexOf(q) === -1) return false;
       }
@@ -220,25 +285,47 @@
   }
 
   function renderStudents() {
-    const chipBox = document.getElementById("active-turma-chip");
+    syncFilterUI();
+    const list = getFilteredStudents();
+    const activeParts = [];
     if (activeTurmaId) {
       const t = getTurmaInfo(activeTurmaId);
+      activeParts.push("Turma: " + (t ? t.nome : activeTurmaId));
+    }
+    if (activeIdade) {
+      activeParts.push("Idade: " + (activeIdade === "15+" ? "15+" : activeIdade) + " anos");
+    }
+    if (searchQuery.trim()) {
+      activeParts.push("Busca: \"" + searchQuery.trim() + "\"");
+    }
+
+    const chipBox = document.getElementById("active-turma-chip");
+    if (activeParts.length) {
       chipBox.style.display = "inline-flex";
       chipBox.innerHTML =
         "<button type='button' class='active-filter-chip' id='btn-clear-turma'>" +
-          "Filtrando: <strong>" + esc(t ? t.nome : activeTurmaId) + "</strong> ×" +
+          esc(activeParts.join(" · ")) + " ×" +
         "</button>";
-      document.getElementById("btn-clear-turma").addEventListener("click", function () {
-        activeTurmaId = "";
-        renderTurmas(dashboardData);
-        renderStudents();
-      });
+      document.getElementById("btn-clear-turma").addEventListener("click", clearAllFilters);
     } else {
       chipBox.style.display = "none";
       chipBox.innerHTML = "";
     }
 
-    const list = getFilteredStudents();
+    const statusBar = document.getElementById("dash-filter-status");
+    if (statusBar) {
+      if (activeParts.length || activeFilter !== "todas") {
+        statusBar.style.display = "flex";
+        statusBar.innerHTML =
+          "<span><strong>" + list.length + "</strong> aluna(s) encontrada(s)" +
+          (activeParts.length ? " — " + esc(activeParts.join(" · ")) : "") + "</span>" +
+          "<a href='#dash-alunos-section' class='jump-link'>Ver lista ↓</a>";
+      } else {
+        statusBar.style.display = "none";
+        statusBar.innerHTML = "";
+      }
+    }
+
     const countEl = document.getElementById("dash-count-info");
     const grid = document.getElementById("dash-alunos");
 
@@ -434,7 +521,10 @@
     if (!dashboardData) return;
     const list = getFilteredStudents().filter(function (r) { return r.status !== "desistencia"; });
     const turmaInfo = activeTurmaId ? getTurmaInfo(activeTurmaId) : null;
-    const titulo = turmaInfo ? turmaInfo.nome + " (" + turmaInfo.horario + ")" : "Todas as Turmas — Ballet PTC 2027";
+    const tituloBase = turmaInfo ? turmaInfo.nome + " (" + turmaInfo.horario + ")" : "Todas as Turmas — Ballet PTC 2027";
+    const titulo = activeIdade
+      ? tituloBase + " · Idade: " + (activeIdade === "15+" ? "15+" : activeIdade) + " anos"
+      : tituloBase;
     const rowsHtml = list.map(function (r, idx) {
       const tel = r.whatsappDigits ? r.whatsappDigits.replace(/^55/, "") : "—";
       const tipo = r.status === "espera" ? "Espera" : (r.origem === "rematricula" ? "Rematr." : "Nova");
@@ -552,10 +642,37 @@
       document.getElementById("dash-alunos").scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
+    populateTurmaFilterSelect();
+
     document.getElementById("dash-search").addEventListener("input", function (e) {
       searchQuery = e.target.value || "";
       renderStudents();
     });
+
+    document.getElementById("dash-turma-select").addEventListener("change", function (e) {
+      activeTurmaId = e.target.value || "";
+      if (dashboardData) {
+        renderTurmas(dashboardData);
+        renderStudents();
+      }
+    });
+
+    document.getElementById("dash-idade-select").addEventListener("change", function (e) {
+      activeIdade = e.target.value || "";
+      if (dashboardData) renderStudents();
+    });
+
+    document.getElementById("btn-clear-filters").addEventListener("click", clearAllFilters);
+
+    const toggleTurmasBtn = document.getElementById("btn-toggle-turmas");
+    if (toggleTurmasBtn) {
+      toggleTurmasBtn.addEventListener("click", function () {
+        const grid = document.getElementById("dash-turmas");
+        const hidden = grid.style.display === "none";
+        grid.style.display = hidden ? "grid" : "none";
+        toggleTurmasBtn.textContent = hidden ? "Ocultar mapa" : "Mostrar mapa";
+      });
+    }
 
     document.querySelectorAll(".dash-tab").forEach(function (tab) {
       tab.addEventListener("click", function () {
