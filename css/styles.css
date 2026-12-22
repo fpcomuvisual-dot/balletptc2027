@@ -2675,9 +2675,24 @@ a.step-pill:hover {
 
 .dash-filter-grid {
   display: grid;
-  grid-template-columns: 2fr 1.35fr 1fr auto;
+  grid-template-columns: 1.9fr 1.35fr 1fr auto;
   gap: 12px;
   align-items: end;
+}
+
+.dash-filter-grid:has(#btn-clear-filters[style*="display:none"]) {
+  grid-template-columns: 2fr 1.4fr 1fr;
+}
+
+.dash-filter-grid:has(#btn-clear-filters[style*="display:none"]) .dash-filter-clear-wrap {
+  display: none;
+}
+
+.dash-filter-bar select {
+  background-image: none !important;
+  padding-right: 14px !important;
+  -webkit-appearance: auto !important;
+  appearance: auto !important;
 }
 
 .dash-filter-bar .field label {
