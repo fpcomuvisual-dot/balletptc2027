@@ -169,10 +169,9 @@ function getSpreadsheet() {
 }
 
 function findHeaderCol(headers, terms) {
-  for (let i = 0; i < headers.length; i++) {
-    const h = headers[i];
-    for (let t = 0; t < terms.length; t++) {
-      if (h.indexOf(terms[t]) !== -1) return i;
+  for (let t = 0; t < terms.length; t++) {
+    for (let i = 0; i < headers.length; i++) {
+      if (headers[i].indexOf(terms[t]) !== -1) return i;
     }
   }
   return -1;
